@@ -18,6 +18,8 @@ app.whenReady().then(async () => {
       const ok = (c, m) => { if (!c) throw new Error(m); };
       window.speechSynthesis.speak = () => {};
       for (const c of CHANNELS) { go(c.name); ok(btns().length >= 6, "shows in " + c.name); go("Back"); }
+      go("Learning Shows"); ok(btns().some(b => b.textContent.startsWith("Clifford")), "Clifford on Learning Shows"); go("Daniel Tiger");
+      ok([...document.querySelectorAll("h2")].some(h => h.textContent === "About the show") && document.body.textContent.includes("trolley"), "about the show"); go("Back"); go("Back");
       go("PBS Kids"); go("Arthur"); ok(document.querySelector(".tv .screen").textContent === "Arthur", "tv picture");
       go("Find where to stream it"); go("Take the quiz");
       for (let i = 0; i < 3; i++) { btns()[0].click(); go(i < 2 ? "Next question" : "See my score"); }
@@ -30,7 +32,7 @@ app.whenReady().then(async () => {
       const d = JSON.parse(localStorage.getItem("sonakidstv"));
       ok(d.quizzes.arthur && d.favorites.includes("arthur") && d.settings.effectsVolume === 40, "saved");
       go("How to use"); go("Back");
-      return "OK: " + SHOWS.length + " shows, 7 channels visited";
+      return "OK: " + SHOWS.length + " shows, 8 channels visited";
     })()`);
   } catch (e) { out = "FAIL " + e.message; }
   if (out.startsWith("OK") && !opened.some(u => u.startsWith("https://www.justwatch.com/"))) out = "FAIL the watch link did not open";

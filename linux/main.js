@@ -10,14 +10,14 @@ const System = imports.system;
 let Gst = null;
 try { imports.gi.versions.Gst = "1.0"; Gst = imports.gi.Gst; Gst.init(null); } catch (e) { Gst = null; }
 
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 const APP_ID = "org.sona.KidsTV";
 const NAME = "Sona Kids TV";
 const HERE = GLib.path_get_dirname(System.programPath || System.programInvocationName);
 const WWW = GLib.getenv("SONA_KIDS_TV_WWW") || GLib.build_filenamev([HERE, "..", "www"]);
 function readText(path) { const [, bytes] = GLib.file_get_contents(path); return new TextDecoder().decode(bytes); }
 const NS = (0, eval)(["shows.js", "sounds.js"].map(f => readText(GLib.build_filenamev([WWW, f]))).join("\n;\n") +
-  "\n;({ CHANNELS, SHOWS, SHOW, watchLinks, makeQuiz, quizPoints, searchShows, SOUND_NAMES, makeSound, makeMusic, wavBytes })");
+  "\n;({ onChannel, CHANNELS, SHOWS, SHOW, watchLinks, makeQuiz, quizPoints, searchShows, SOUND_NAMES, makeSound, makeMusic, wavBytes })");
 
 // ---- Saved settings, favorites and quiz scores
 const DIR = GLib.build_filenamev([GLib.get_user_config_dir(), "sona-kids-tv"]);
@@ -89,12 +89,16 @@ class Audio {
 
 const HELP = `HOW TO USE SONA KIDS TV
 
-Sona Kids TV is a guide to kids' TV shows from the 1990s and around then:
-Nickelodeon and Nick Jr., Cartoon Network, PBS Kids, Disney, Saturday morning
-shows, preschool shows from around the world, and faith and values shows.
+Sona Kids TV is a guide to kids' TV shows, from 1990s favorites to today's
+learning shows: Nickelodeon and Nick Jr., Cartoon Network, PBS Kids, Disney,
+Saturday morning shows, preschool shows from around the world, faith and
+values shows, and learning shows such as Daniel Tiger's Neighborhood,
+Clifford, Barney and Dragon Tales.
 
 Choose a channel to see its shows, or use Find a show. Each show has a short
-description, the year it started, and Where to watch buttons. These open your
+summary, a longer About the show (what happens, who is in it, what children
+learn, and what it looks and sounds like), the year it started, and Where to
+watch buttons. These open your
 web browser and search for places that show it legally, such as streaming
 services and the show's official channel. The shows belong to the companies
 that made them, so they are not inside this app.
@@ -178,9 +182,9 @@ class Win {
   // -- pages
   home() {
     this.audio.music(true);
-    const chans = NS.CHANNELS.map(c => this.button(c.name, () => this.channel(c.id), NS.SHOWS.filter(s => s.channel === c.id).length + " shows", "channel"));
+    const chans = NS.CHANNELS.map(c => this.button(c.name, () => this.channel(c.id), NS.SHOWS.filter(s => NS.onChannel(s, c.id)).length + " shows", "channel"));
     this.page("home", NAME, [
-      this.label("A guide to kids' TV shows from the 1990s and around then: " + NS.SHOWS.length + " shows, with quizzes and places to watch. You have " + this.points() + " quiz points."),
+      this.label("A guide to kids' TV shows, from 1990s favorites to today's learning shows: " + NS.SHOWS.length + " shows, with quizzes and places to watch. You have " + this.points() + " quiz points."),
       this.label("Channels", "title"), ...chans,
       this.button("Find a show", () => this.find()),
       this.button("My favorites (" + this.data.favorites.length + ")", () => this.list("My favorites", this.data.favorites.map(id => NS.SHOW[id]).filter(Boolean), () => this.home(), "No favorites yet. On a show's page, choose Add to my favorites.")),
@@ -190,7 +194,7 @@ class Win {
       this.button("Quit", () => this.quit())
     ], chans[0]);
   }
-  channel(id) { this.list(this.channelName(id), NS.SHOWS.filter(s => s.channel === id).sort((a, b) => a.year - b.year || a.name.localeCompare(b.name)), () => this.home(), ""); }
+  channel(id) { this.list(this.channelName(id), NS.SHOWS.filter(s => NS.onChannel(s, id)).sort((a, b) => a.year - b.year || a.name.localeCompare(b.name)), () => this.home(), ""); }
   list(title, shows, back, empty) {
     const again = () => this.list(title, shows, back, empty);
     const items = shows.map(s => this.button(this.showLabel(s), () => this.showPage(s.id, again)));
@@ -216,7 +220,11 @@ class Win {
     // An old-style TV set with the show's name on the screen.
     const set = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL }); set.get_style_context().add_class("tvset");
     const screen = this.label(s.name, "tvscreen"); screen.set_xalign(0.5); set.pack_start(screen, false, false, 0);
-    const w = [set, this.label(this.channelName(s.channel) + ". First shown in " + s.year + ". " + s.kind + "."), this.label(s.desc)];
+    // The longer text is in a read-only text box, so a screen reader can read it line by line.
+    const about = new Gtk.TextView({ editable: false, cursor_visible: true, wrap_mode: Gtk.WrapMode.WORD });
+    about.get_buffer().set_text(s.about, -1); this.name(about, "About the show");
+    const w = [set, this.label(this.channelName(s.channel) + (s.also.length ? ", and Learning Shows" : "") + ". First shown in " + s.year + ". " + s.kind + "."), this.label(s.desc),
+      this.label("About the show", "title"), about];
     let first = null;
     if (s.quiz.length) {
       w.push(this.label(q ? "Your best quiz score: " + q.score + " of " + q.total + "." : "You have not taken the quiz yet. It is worth up to " + NS.quizPoints(s) + " points."));
@@ -229,7 +237,7 @@ class Win {
       this.save(); this.audio.play(fav ? "unfavorite" : "favorite"); this.showPage(id, back); this.say(fav ? "Removed from favorites." : "Added to favorites.", true);
     }), this.button("Back", back));
     this.page("show", s.name, w, first || w[w.length - 2], back);
-    this.say(s.name + ". " + s.desc, false);
+    this.say(s.name + ". " + s.desc + " Press Tab to reach About the show.", false);
     this.audio.play("tv_on");
   }
   openUrl(url) {
@@ -341,6 +349,8 @@ function selfTest(w) {
     for (let i = 0; i < 3; i++) { w.quizButtons[0].clicked(); const next = w.stack.get_visible_child().get_child().get_child().get_children().slice(-1)[0]; next.clicked(); }
     if (!w.data.quizzes.arthur) print("SELFTEST FAIL quiz not kept");
     w.showPage("veggietales", () => w.home());
+    w.channel("learn"); w.showPage("danieltiger", () => w.home());
+    if (!NS.SHOW.danieltiger.about.includes("Neighborhood of Make-Believe")) print("SELFTEST FAIL about text");
     w.data.favorites.push("veggietales"); w.save();
     w.log(); w.settingsPage(); w.helpPage(); w.home();
     const saved = load();

@@ -87,8 +87,8 @@ function showLabel(s) {
 
 function home() {
   music(true);
-  const chans = CHANNELS.map(c => button(c.name, () => channel(c.id), SHOWS.filter(s => s.channel === c.id).length + " shows", "channel"));
-  page(NAME, [el("p", { textContent: "A guide to kids' TV shows from the 1990s and around then: " + SHOWS.length + " shows, with quizzes and places to watch. You have " + points() + " quiz points." }),
+  const chans = CHANNELS.map(c => button(c.name, () => channel(c.id), SHOWS.filter(s => onChannel(s, c.id)).length + " shows", "channel"));
+  page(NAME, [el("p", { textContent: "A guide to kids' TV shows, from 1990s favorites to today's learning shows: " + SHOWS.length + " shows, with quizzes and places to watch. You have " + points() + " quiz points." }),
     el("h2", { textContent: "Channels" }), ...chans,
     button("Find a show", find), button("My favorites (" + D.favorites.length + ")", favorites), button("My quiz points", log),
     button("Settings", settings), button("How to use Sona Kids TV", help)], chans[0]);
@@ -97,7 +97,7 @@ function list(title, shows, back, empty) {
   const items = shows.map(s => button(showLabel(s), () => showPage(s.id, () => list(title, shows, back, empty))));
   page(title, [el("p", { textContent: shows.length ? shows.length + " shows." : empty }), ...items, button("Back", back)], items[0], back);
 }
-function channel(id) { list(channelName(id), SHOWS.filter(s => s.channel === id).sort((a, b) => a.year - b.year || a.name.localeCompare(b.name)), home, ""); }
+function channel(id) { list(channelName(id), SHOWS.filter(s => onChannel(s, id)).sort((a, b) => a.year - b.year || a.name.localeCompare(b.name)), home, ""); }
 function favorites() { list("My favorites", D.favorites.map(id => SHOW[id]).filter(Boolean), home, "No favorites yet. On a show's page, choose Add to my favorites."); }
 function find() {
   const box = el("input", { type: "search", "aria-label": "Type part of a show's name" });
@@ -116,7 +116,8 @@ function showPage(id, back) {
   const fav = D.favorites.includes(id);
   const tv = el("div", { className: "tv", role: "img", "aria-label": "A TV showing " + s.name },
     el("div", { className: "screen", textContent: s.name }), el("div", { className: "knob k1" }), el("div", { className: "knob k2" }));
-  const kids = [tv, el("p", { textContent: channelName(s.channel) + ". First shown in " + s.year + ". " + s.kind + "." }), el("p", { textContent: s.desc })];
+  const kids = [tv, el("p", { textContent: channelName(s.channel) + (s.also.length ? ", and Learning Shows" : "") + ". First shown in " + s.year + ". " + s.kind + "." }), el("p", { textContent: s.desc }),
+    el("h2", { textContent: "About the show" }), el("p", { textContent: s.about })];
   const first = s.quiz.length ? button("Take the quiz: " + s.quiz.length + " questions", () => quiz(id, back)) : null;
   if (s.quiz.length) kids.push(el("p", { textContent: q ? "Your best quiz score: " + q.score + " of " + q.total + "." : "You have not taken the quiz yet. It is worth up to " + quizPoints(s) + " points." }), first);
   kids.push(el("h2", { textContent: "Where to watch" }), el("p", { textContent: "These open in your web browser and search for places that show it legally." }));
@@ -125,7 +126,7 @@ function showPage(id, back) {
     if (fav) D.favorites = D.favorites.filter(x => x !== id); else D.favorites.push(id);
     save(); play(fav ? "unfavorite" : "favorite"); showPage(id, back); say(fav ? "Removed from favorites." : "Added to favorites.", true);
   }), button("Back", back));
-  page(s.name, kids, first || kids[3], back);
+  page(s.name, kids, first || kids.find(k => k.tagName === "BUTTON"), back);
   play("tv_on");
 }
 function openUrl(url) {
@@ -180,9 +181,9 @@ function settings() {
     button("Reset every setting to normal", () => { Object.assign(S, DEFAULTS); save(); applyLooks(); settings(); say("Every setting is back to normal.", true); }),
     button("Back", home)], null, home);
 }
-const HELP_TEXT = `Sona Kids TV is a guide to kids' TV shows from the 1990s and around then: Nickelodeon and Nick Jr., Cartoon Network, PBS Kids, Disney, Saturday morning shows, preschool shows from around the world, and faith and values shows.
+const HELP_TEXT = `Sona Kids TV is a guide to kids' TV shows, from 1990s favorites to today's learning shows: Nickelodeon and Nick Jr., Cartoon Network, PBS Kids, Disney, Saturday morning shows, preschool shows from around the world, faith and values shows, and learning shows such as Daniel Tiger's Neighborhood, Clifford, Barney and Dragon Tales.
 
-Choose a channel to see its shows, or use Find a show. Each show has a short description, the year it started, and Where to watch buttons. These open your web browser and search for places that show it legally, such as streaming services and the show's official channel. The shows themselves belong to the companies that made them, so they are not inside this app.
+Choose a channel to see its shows, or use Find a show. Each show has a short summary, a longer About the show that tells what happens, who is in it, what children learn and what it looks and sounds like, the year it started, and Where to watch buttons. These open your web browser and search for places that show it legally, such as streaming services and the show's official channel. The shows themselves belong to the companies that made them, so they are not inside this app.
 
 Many shows have a quiz. Each question has four answers and one try. Every right answer is worth 10 points, and your best score is kept.
 
