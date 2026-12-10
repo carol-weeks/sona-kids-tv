@@ -10,7 +10,7 @@ const System = imports.system;
 let Gst = null;
 try { imports.gi.versions.Gst = "1.0"; Gst = imports.gi.Gst; Gst.init(null); } catch (e) { Gst = null; }
 
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const APP_ID = "org.sona.KidsTV";
 const NAME = "Sona Kids TV";
 const HERE = GLib.path_get_dirname(System.programPath || System.programInvocationName);

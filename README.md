@@ -3,17 +3,18 @@
 A guide to kids' TV shows, from 1990s favorites to today's learning shows, for blind and sighted children.
 For Linux (NixOS, GTK 3), Android and Windows.
 
-* **137 shows in 8 channels:** Nickelodeon and Nick Jr., Cartoon Network, PBS Kids,
+* **143 shows in 8 channels:** Nickelodeon and Nick Jr., Cartoon Network, PBS Kids,
   Disney, Saturday Morning and More, Preschool Around the World (such as Bananas in
   Pyjamas and Thomas the Tank Engine), Faith and Values (such as VeggieTales), and
   Learning Shows (such as Daniel Tiger's Neighborhood, Clifford, Barney, Dragon Tales,
-  Curious George, Super Why!, Dinosaur Train, Wild Kratts, Dora the Explorer and Bluey).
+  Curious George, Super Why!, Dinosaur Train, Wild Kratts, Dora the Explorer, Bluey, and the
+  Sesame Street family: Elmo's World, The Furchester Hotel, Mecha Builders and more).
 * **Each show** has its channel, the year it started, a one-line summary, and a longer
   About the show written for this app: what happens, who is in it, what children
   learn, and what it looks and sounds like, so blind children can picture it.
 * **Where to watch:** buttons open your web browser and search for places that show it
   legally (a streaming search, and a search for the show's official YouTube channel).
-* **Quizzes** for 62 shows, with points, and your best score kept.
+* **Quizzes** for 65 shows, with points, and your best score kept.
 * **Favorites**, **Find a show**, and **Settings** for speech and its speed, sound
   effects, theme music, their volumes, high contrast and large text.
 * Everything is spoken, the menus work with screen readers, and there is an original
