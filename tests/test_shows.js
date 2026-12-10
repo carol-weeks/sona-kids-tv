@@ -15,12 +15,13 @@ for (const s of T.SHOWS) {
     if (q.length !== 5 || q.some(x => !x)) fail("quiz line " + s.id + ": " + q[0]);
     if (new Set(q.slice(1)).size !== 4) fail("answers repeat " + s.id + ": " + q[0]);
   }
-  for (const [label, url] of T.watchLinks(s)) if (!/^https:\/\/(www\.justwatch\.com|www\.youtube\.com)\//.test(url)) fail("link " + s.id);
+  for (const [label, url] of T.watchLinks(s)) if (!/^https:\/\/(www\.justwatch\.com|www\.youtube\.com|adp\.acb\.org)\//.test(url)) fail("link " + s.id);
   const z = T.makeQuiz(s); for (const [q, c, r] of z) if (c[r] !== s.quiz.find(x => x[0] === q)[1]) fail("quiz answer " + s.id);
 }
 for (const c of T.CHANNELS) if (T.SHOWS.filter(s => T.onChannel(s, c.id)).length < 5) fail("few shows in " + c.id);
 if (!T.searchShows("veggie").some(s => s.id === "veggietales")) fail("search");
 for (const q of ["bananas in pajamas", "Bananas in Pyjamas", "PAJAMAS"]) if (!T.searchShows(q).some(s => s.id === "bananas")) fail("search " + q);
+if (T.watchLinks(T.SHOW.danieltiger)[2][1] !== "https://adp.acb.org/adp-search?title=Daniel%20Tiger's%20Neighborhood") fail("audio description link");
 for (const id of ["danieltiger", "clifford", "barney", "dragontales"]) if (!T.onChannel(T.SHOW[id], "learn")) fail("not on Learning Shows: " + id);
 for (const n of S.SOUND_NAMES) { const x = S.makeSound(n); if (!x || !x.length || x.some(v => !isFinite(v))) fail("sound " + n); }
 console.log(T.SHOWS.length + " shows in " + T.CHANNELS.length + " channels, " + T.SHOWS.filter(s => s.quiz.length).length + " quizzes, " +

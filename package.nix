@@ -4,7 +4,7 @@
 
 stdenv.mkDerivation {
   pname = "sona-kids-tv";
-  version = "1.2.1";
+  version = "1.3.0";
   src = lib.cleanSource ./.;
   nativeBuildInputs = [ wrapGAppsHook3 gobject-introspection ];
   buildInputs = [ gjs gtk3 at-spi2-core gsettings-desktop-schemas gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good ];

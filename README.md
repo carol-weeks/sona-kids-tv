@@ -14,6 +14,9 @@ For Linux (NixOS, GTK 3), Android and Windows.
   learn, and what it looks and sounds like, so blind children can picture it.
 * **Where to watch:** buttons open your web browser and search for places that show it
   legally (a streaming search, and a search for the show's official YouTube channel).
+* **Find audio description:** a button on every show searches the American Council of the
+  Blind's Audio Description Project (adp.acb.org), which lists shows that have audio
+  description and which service has it.
 * **Quizzes** for 65 shows, with points, and your best score kept.
 * **Favorites**, **Find a show**, and **Settings** for speech and its speed, sound
   effects, theme music, their volumes, high contrast and large text.

@@ -458,12 +458,14 @@ var onChannel = (s, id) => s.channel === id || s.also.includes(id);
 var SHOW = {};
 for (const s of SHOWS) SHOW[s.id] = s;
 
-// Places to watch: searches on sites that point to legal streaming and official channels.
+// Places to watch: searches on sites that point to legal streaming, official channels and audio description.
 var watchLinks = function (show) {
   const q = encodeURIComponent(show.name);
   return [
     ["Find where to stream it", "https://www.justwatch.com/us/search?q=" + q],
-    ["Search for its official YouTube channel", "https://www.youtube.com/results?search_query=" + encodeURIComponent(show.name + " official channel")]
+    ["Search for its official YouTube channel", "https://www.youtube.com/results?search_query=" + encodeURIComponent(show.name + " official channel")],
+    // The American Council of the Blind's Audio Description Project lists described shows and where to find them.
+    ["Find audio description", "https://adp.acb.org/adp-search?title=" + q]
   ];
 };
 

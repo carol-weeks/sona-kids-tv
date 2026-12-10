@@ -10,7 +10,7 @@ const System = imports.system;
 let Gst = null;
 try { imports.gi.versions.Gst = "1.0"; Gst = imports.gi.Gst; Gst.init(null); } catch (e) { Gst = null; }
 
-const VERSION = "1.2.1";
+const VERSION = "1.3.0";
 const APP_ID = "org.sona.KidsTV";
 const NAME = "Sona Kids TV";
 const HERE = GLib.path_get_dirname(System.programPath || System.programInvocationName);
@@ -100,8 +100,11 @@ summary, a longer About the show (what happens, who is in it, what children
 learn, and what it looks and sounds like), the year it started, and Where to
 watch buttons. These open your
 web browser and search for places that show it legally, such as streaming
-services and the show's official channel. The shows belong to the companies
-that made them, so they are not inside this app.
+services and the show's official channel. Find audio description searches
+the American Council of the Blind's Audio Description Project, which lists
+shows that have a spoken description of what is on screen, and where to find
+it. The shows belong to the companies that made them, so they are not inside
+this app.
 
 Many shows have a quiz: four answers, one try per question. Press 1, 2, 3 or
 4 to answer. Each right answer is worth 10 points, and your best score is
@@ -230,7 +233,7 @@ class Win {
       w.push(this.label(q ? "Your best quiz score: " + q.score + " of " + q.total + "." : "You have not taken the quiz yet. It is worth up to " + NS.quizPoints(s) + " points."));
       first = this.button("Take the quiz: " + s.quiz.length + " questions", () => this.quiz(id, back)); w.push(first);
     }
-    w.push(this.label("Where to watch", "title"), this.label("These open your web browser and search for places that show it legally."));
+    w.push(this.label("Where to watch", "title"), this.label("These open your web browser and search for places that show it legally. Find audio description lists where the show has a spoken description of what is on screen."));
     for (const [label, url] of NS.watchLinks(s)) w.push(this.button(label, () => this.openUrl(url), "Opens your web browser", "link"));
     w.push(this.button(fav ? "Remove from my favorites" : "Add to my favorites", () => {
       if (fav) this.data.favorites = this.data.favorites.filter(x => x !== id); else this.data.favorites.push(id);

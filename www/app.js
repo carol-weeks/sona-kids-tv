@@ -120,7 +120,7 @@ function showPage(id, back) {
     el("h2", { textContent: "About the show" }), el("p", { textContent: s.about })];
   const first = s.quiz.length ? button("Take the quiz: " + s.quiz.length + " questions", () => quiz(id, back)) : null;
   if (s.quiz.length) kids.push(el("p", { textContent: q ? "Your best quiz score: " + q.score + " of " + q.total + "." : "You have not taken the quiz yet. It is worth up to " + quizPoints(s) + " points." }), first);
-  kids.push(el("h2", { textContent: "Where to watch" }), el("p", { textContent: "These open in your web browser and search for places that show it legally." }));
+  kids.push(el("h2", { textContent: "Where to watch" }), el("p", { textContent: "These open in your web browser and search for places that show it legally. Find audio description lists where the show has a spoken description of what is on screen." }));
   for (const [label, url] of watchLinks(s)) kids.push(button(label, () => openUrl(url), "Opens your web browser", "link"));
   kids.push(button(fav ? "Remove from my favorites" : "Add to my favorites", () => {
     if (fav) D.favorites = D.favorites.filter(x => x !== id); else D.favorites.push(id);
@@ -183,7 +183,7 @@ function settings() {
 }
 const HELP_TEXT = `Sona Kids TV is a guide to kids' TV shows, from 1990s favorites to today's learning shows: Nickelodeon and Nick Jr., Cartoon Network, PBS Kids, Disney, Saturday morning shows, preschool shows from around the world, faith and values shows, and learning shows such as Daniel Tiger's Neighborhood, Clifford, Barney and Dragon Tales.
 
-Choose a channel to see its shows, or use Find a show. Each show has a short summary, a longer About the show that tells what happens, who is in it, what children learn and what it looks and sounds like, the year it started, and Where to watch buttons. These open your web browser and search for places that show it legally, such as streaming services and the show's official channel. The shows themselves belong to the companies that made them, so they are not inside this app.
+Choose a channel to see its shows, or use Find a show. Each show has a short summary, a longer About the show that tells what happens, who is in it, what children learn and what it looks and sounds like, the year it started, and Where to watch buttons. These open your web browser and search for places that show it legally, such as streaming services and the show's official channel. Find audio description searches the American Council of the Blind's Audio Description Project, which lists shows that have a spoken description of what is on screen, and where to find it. The shows themselves belong to the companies that made them, so they are not inside this app.
 
 Many shows have a quiz. Each question has four answers and one try. Every right answer is worth 10 points, and your best score is kept.
 
