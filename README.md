@@ -3,12 +3,14 @@
 A guide to kids' TV shows, from 1990s favorites to today's learning shows, for blind and sighted children.
 For Linux (NixOS, GTK 3), Android and Windows.
 
-* **143 shows in 8 channels:** Nickelodeon and Nick Jr., Cartoon Network, PBS Kids,
+* **156 shows in 9 channels:** Nickelodeon and Nick Jr., Cartoon Network, PBS Kids,
   Disney, Saturday Morning and More, Preschool Around the World (such as Bananas in
   Pyjamas and Thomas the Tank Engine), Faith and Values (such as VeggieTales), and
   Learning Shows (such as Daniel Tiger's Neighborhood, Clifford, Barney, Dragon Tales,
   Curious George, Super Why!, Dinosaur Train, Wild Kratts, Dora the Explorer, Bluey, and the
-  Sesame Street family: Elmo's World, The Furchester Hotel, Mecha Builders and more).
+  Sesame Street family: Elmo's World, The Furchester Hotel, Mecha Builders and more), and
+  Scooby-Doo, All the Series: all 13 Scooby-Doo series for children, from Scooby-Doo,
+  Where Are You! (1969) to Scooby-Doo and Guess Who? (2019), each with its seasons.
 * **Each show** has its channel, the year it started, a one-line summary, and a longer
   About the show written for this app: what happens, who is in it, what children
   learn, and what it looks and sounds like, so blind children can picture it.
@@ -17,7 +19,7 @@ For Linux (NixOS, GTK 3), Android and Windows.
 * **Find audio description:** a button on every show searches the American Council of the
   Blind's Audio Description Project (adp.acb.org), which lists shows that have audio
   description and which service has it.
-* **Quizzes** for 65 shows, with points, and your best score kept.
+* **Quizzes** for 78 shows, with points, and your best score kept.
 * **Favorites**, **Find a show**, and **Settings** for speech and its speed, sound
   effects, theme music, their volumes, high contrast and large text.
 * **Find a show** accepts American and British spellings, so "Bananas in Pajamas" finds
