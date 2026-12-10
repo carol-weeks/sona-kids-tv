@@ -13,7 +13,8 @@ var CHANNELS = [
   { id: "saturday", name: "Saturday Morning and More" },
   { id: "world", name: "Preschool Around the World" },
   { id: "faith", name: "Faith and Values" },
-  { id: "learn", name: "Learning Shows" }
+  { id: "learn", name: "Learning Shows" },
+  { id: "scooby", name: "Scooby-Doo, All the Series" }
 ];
 // Shows that also belong on the Learning Shows channel.
 var ALSO_LEARN = ["bluesclues", "littlebill", "maisy", "busyworld", "gullah", "arthur", "barney", "sesame", "mrrogers", "schoolbus", "wishbone", "zoboomafoo",
@@ -298,7 +299,49 @@ var SHOW_ROWS = [
   ["helpsters", "Helpsters", "learn", 2019, "Puppets", "A team of colorful monsters helps people solve problems by breaking them into a plan of small steps. Made by the makers of Sesame Street.", []],
   ["esmeroy", "Esme & Roy", "learn", 2018, "Cartoon", "Esme and her big monster friend Roy are the best babysitters in Monsterdale, caring for little monsters. Made by the makers of Sesame Street.", []],
   ["mechabuilders", "Mecha Builders", "learn", 2022, "Computer cartoon", "Elmo, Cookie Monster and Abby Cadabby become robot builders who fix problems with science and building. Part of the Sesame Street family.",
-    ["Which three Sesame Street friends are the Mecha Builders? | Elmo, Cookie Monster and Abby Cadabby | Bert, Ernie and Grover | Big Bird, Oscar and Count | Zoe, Rosita and Telly"]]
+    ["Which three Sesame Street friends are the Mecha Builders? | Elmo, Cookie Monster and Abby Cadabby | Bert, Ernie and Grover | Big Bird, Oscar and Count | Zoe, Rosita and Telly"]],
+  // Scooby-Doo: every series for children, in the order they first aired.
+  ["scoobywhere", "Scooby-Doo, Where Are You!", "scooby", 1969, "Cartoon", "The first Scooby-Doo series. A talking Great Dane and four teenagers solve spooky mysteries. 3 seasons: 1969, 1970 and 1978.",
+    ["What is the name of the gang's van? | The Mystery Machine | The Ghost Wagon | The Spooky Bus | The Clue Car",
+     "Which member of the gang says Jinkies? | Velma | Daphne | Shaggy | Fred",
+     "What treat makes Scooby brave? | Scooby Snacks | Dog biscuits | Pizza | Jelly beans",
+     "What kind of dog is Scooby-Doo? | A Great Dane | A beagle | A poodle | A bulldog"]],
+  ["scoobymovies", "The New Scooby-Doo Movies", "scooby", 1972, "Cartoon", "Hour-long Scooby-Doo mysteries where famous guest stars join the gang. 2 seasons: 1972 and 1973.",
+    ["What was special about each episode? | Famous guest stars joined the gang | It was set in space | Scooby could fly | There were no monsters",
+     "Which basketball team often played with the gang? | The Harlem Globetrotters | The Chicago Bulls | The Boston Celtics | The Los Angeles Lakers"]],
+  ["scoobyshow", "The Scooby-Doo Show", "scooby", 1976, "Cartoon", "More classic mysteries with the whole gang, plus Scooby's goofy cousins. 3 seasons from 1976 to 1978.",
+    ["Which goofy cousin of Scooby's first appeared here? | Scooby-Dum | Scrappy-Doo | Yabba-Doo | Scooby-Dee",
+     "Who usually unmasks the villain at the end? | The gang | The police | The mayor | Scooby's cousin"]],
+  ["laffalympics", "Scooby's All-Star Laff-A-Lympics", "scooby", 1977, "Cartoon", "Scooby-Doo captains a team of cartoon stars in silly sports contests around the world. 2 seasons from 1977 to 1979.",
+    ["What is Scooby's team called? | The Scooby Doobies | The Yogi Yahooeys | The Really Rottens | The Mystery Gang",
+     "Which team always tries to cheat? | The Really Rottens | The Scooby Doobies | The Yogi Yahooeys | The Super Snacks"]],
+  ["scoobyscrappy", "Scooby-Doo and Scrappy-Doo", "scooby", 1979, "Cartoon", "Scooby's brave little nephew Scrappy-Doo joins the gang. 1 season in 1979, then 3 seasons of short cartoons from 1980 to 1982.",
+    ["Who is Scrappy-Doo? | Scooby's nephew | Scooby's dad | Shaggy's cat | Velma's puppy",
+     "What does Scrappy shout when he is ready to fight? | Puppy power! | Jinkies! | Zoinks! | Jeepers!"]],
+  ["newscoobyscrappy", "The New Scooby and Scrappy-Doo Show", "scooby", 1983, "Cartoon", "Daphne, Shaggy, Scooby and Scrappy solve mysteries for a teen magazine. 2 seasons; the second, in 1984, was called The New Scooby-Doo Mysteries.",
+    ["Why does Daphne look for mysteries in this show? | She writes stories for a magazine | She is a police officer | She runs a hotel | She is a teacher"]],
+  ["thirteenghosts", "The 13 Ghosts of Scooby-Doo", "scooby", 1985, "Cartoon", "Scooby and his friends accidentally let 13 real ghosts out of a magic chest and must catch them all again. 1 season in 1985.",
+    ["How many ghosts must the gang catch? | 13 | 3 | 10 | 100",
+     "Where were the ghosts kept? | In the Chest of Demons | In a haunted lighthouse | In a bottle | Under Shaggy's bed",
+     "Who is the young con artist who travels with them? | Flim-Flam | Red Herring | Scrappy-Doo | Mr. E"]],
+  ["puppynamed", "A Pup Named Scooby-Doo", "scooby", 1988, "Cartoon", "Scooby, Shaggy, Fred, Daphne and Velma as young kids, solving silly mysteries in their hometown. 4 seasons from 1988 to 1991.",
+    ["Who does young Fred always blame for every mystery? | Red Herring | Velma | Scrappy-Doo | The mayor",
+     "What is the name of the gang's hometown? | Coolsville | Crystal Cove | Bluffington | Elwood City"]],
+  ["whatsnewscooby", "What's New, Scooby-Doo?", "scooby", 2002, "Cartoon", "The gang travels the world solving mysteries, with phones, computers and a rock theme song. 3 seasons from 2002 to 2006.",
+    ["Which band sings the theme song? | Simple Plan | The Beatles | Green Day | The Monkees",
+     "Which member of the gang loves to build traps? | Fred | Shaggy | Daphne | Scooby"]],
+  ["getaclue", "Shaggy & Scooby-Doo Get a Clue!", "scooby", 2006, "Cartoon", "Shaggy inherits a fortune and a high-tech mansion, and he and Scooby must stop an evil scientist. 2 seasons from 2006 to 2008.",
+    ["What do Scooby Snacks do in this show? | Give Scooby super powers | Make him sleepy | Turn him invisible | Make him talk like a person",
+     "Who left Shaggy his fortune and mansion? | His Uncle Albert | His grandma | Fred's dad | A king",
+     "Who is the evil scientist they must stop? | Dr. Phineas Phibes | Mr. E | Vincent Van Ghoul | Red Herring"]],
+  ["mysteryinc", "Scooby-Doo! Mystery Incorporated", "scooby", 2010, "Cartoon", "The gang solves mysteries in their spooky hometown while uncovering one big secret, told across every episode. 2 seasons from 2010 to 2013.",
+    ["What is the gang's hometown in this show? | Crystal Cove | Coolsville | Townsville | Springfield",
+     "What does Crystal Cove call itself? | The Most Haunted Place on Earth | The Sunniest Town Ever | The Pizza Capital | The Quietest Town"]],
+  ["becool", "Be Cool, Scooby-Doo!", "scooby", 2015, "Cartoon", "On their last summer before college, the gang drives around in the Mystery Machine and finds silly, spooky mysteries. 2 seasons from 2015 to 2018.",
+    ["When does this show take place? | The summer after high school | The first day of kindergarten | When they are grown-ups | In the year 3000"]],
+  ["guesswho", "Scooby-Doo and Guess Who?", "scooby", 2019, "Cartoon", "In every mystery, a famous guest star joins the gang, playing themselves. 2 seasons from 2019 to 2021.",
+    ["What is special about every episode? | A famous guest star joins the gang | Scooby can fly | It is set underwater | There is no Shaggy",
+     "Which older Scooby-Doo series also had a famous guest every time? | The New Scooby-Doo Movies | A Pup Named Scooby-Doo | The 13 Ghosts of Scooby-Doo | Be Cool, Scooby-Doo!"]]
 ];
 
 // A longer description of each show, written for this app: what happens, who is in it,
@@ -446,7 +489,20 @@ var ABOUT = {
   "jayjay": "Jay Jay is a young jet plane who lives at Tarrytown airport with his airplane friends, like Tracy and Snuffy. Each story teaches a simple lesson about friendship, honesty or trying your best.",
   "timothy": "Timothy is a young raccoon starting school for the first time. He makes friends, deals with feelings like being left out, and learns about being yourself. It is based on books by Rosemary Wells.",
   "sagwa": "Sagwa is a curious kitten who lives in a magistrate's house in old China. Her adventures teach about Chinese culture and values, and show that small creatures can make a big difference. It is based on a book by the author Amy Tan.",
-  "mayamiguel": "Maya and her twin brother Miguel are ten years old and live in a big city. Maya has lots of ideas for helping people, which do not always go as planned. The show shares Latino culture, family warmth and Spanish words."
+  "mayamiguel": "Maya and her twin brother Miguel are ten years old and live in a big city. Maya has lots of ideas for helping people, which do not always go as planned. The show shares Latino culture, family warmth and Spanish words.",
+  "scoobywhere": "Four teenagers, Fred, Daphne, Velma and Shaggy, ride in their painted van, the Mystery Machine, with Shaggy's best friend Scooby-Doo, a big, scared, hungry Great Dane who can almost talk. In every episode they find a place said to be haunted by a ghost or monster, look for clues, get chased, and set a trap. In the end they pull off the monster's mask and find a crook who wanted to scare people away. There are 3 seasons: 2 from 1969 and 1970, and a third in 1978. The music is groovy and the chase scenes have pop songs.",
+  "scoobymovies": "Each episode is a full hour, like a little movie, and a famous guest joins Mystery Inc. to solve the case. Some guests were real stars of the time, like the Harlem Globetrotters basketball team, singers and comedians, and some were other cartoon heroes, like Batman and Robin. The mysteries work just like the first show: clues, chases, a trap and an unmasking. There are 2 seasons, from 1972 and 1973.",
+  "scoobyshow": "The whole gang is back for more classic mysteries with haunted houses, swamps and creepy castles. New characters visit, like Scooby's dopey country cousin Scooby-Dum and his cousin Scooby-Dee, a movie star. The episodes first aired as part of bigger Saturday morning hours with other cartoons. There are 3 seasons, from 1976 to 1978. It looks and sounds a lot like the very first series.",
+  "laffalympics": "Many cartoon characters from the same studio compete in funny Olympic-style games held in different places around the world. Scooby-Doo is captain of the Scooby Doobies team. They face Yogi Bear's team, the Yogi Yahooeys, and the Really Rottens, who always try to cheat and usually get caught. An announcer calls every race. Children hear about real countries along the way. There are 2 seasons, from 1977 to 1979.",
+  "scoobyscrappy": "Scooby-Doo's tiny nephew, Scrappy-Doo, joins the gang. Scrappy is small but fearless: he wants to fight every monster and shouts Puppy power, while Scooby and Shaggy would rather run. The first season, in 1979, has the whole gang solving mysteries. Then, from 1980 to 1982, came 3 seasons of short seven-minute cartoons with just Scooby, Shaggy and Scrappy, and some of the monsters were real.",
+  "newscoobyscrappy": "Daphne now writes stories for a teen magazine, and she travels with Shaggy, Scooby and Scrappy to find spooky stories to report. They solve two short mysteries in each episode. In the second season, in 1984, the show was called The New Scooby-Doo Mysteries, and Fred and Velma came back for some episodes. There are 2 seasons in all, from 1983 and 1984.",
+  "thirteenghosts": "Scooby and Shaggy are tricked by two silly ghosts into opening the Chest of Demons, and 13 of the scariest ghosts in the world escape. Now Scooby, Shaggy, Scrappy, Daphne and a clever young boy named Flim-Flam must catch them all and put them back. A wise warlock named Vincent Van Ghoul helps them through his crystal ball. Unlike most Scooby-Doo shows, these ghosts are real. There is 1 season, from 1985.",
+  "puppynamed": "Scooby-Doo is a puppy, and Shaggy, Fred, Daphne and Velma are young kids in the town of Coolsville. They form the Scooby-Doo Detective Agency and solve funny mysteries. Fred always blames the school bully, Red Herring, who never did it. The show is silly and fast, with rock music during chases, and it pokes fun at the older shows. There are 4 seasons, from 1988 to 1991.",
+  "whatsnewscooby": "Mystery Inc. is back in their classic clothes, but now they have cell phones, laptops and the internet. They travel to places all over the world, like Scotland, Japan and Egypt, and to sports events, theme parks and science fairs, and every place has a monster. Fred loves building big traps, and Daphne knows karate. The theme song is played by the rock band Simple Plan. There are 3 seasons, from 2002 to 2006.",
+  "getaclue": "Shaggy's Uncle Albert, an inventor, leaves Shaggy a huge fortune and a high-tech mansion with a robot butler named Robi. Then Albert goes into hiding, because the evil Dr. Phibes wants his inventions. Special Scooby Snacks now give Scooby super powers, and Shaggy and Scooby use gadgets and disguises to stop the bad guys. It is more of a spy adventure than a mystery show, with a new, sharper look. There are 2 seasons, from 2006 to 2008.",
+  "mysteryinc": "The gang lives in Crystal Cove, a town that calls itself the Most Haunted Place on Earth. Their parents want them to stop solving mysteries. Each episode has its own monster, but there is also one big mystery about an old treasure and the gang that came before them, and its clues build up across the whole show like a long story. Friendships and feelings change along the way. It is spookier and more grown-up than most Scooby shows. There are 2 seasons, from 2010 to 2013.",
+  "becool": "It is the last summer before college, and the gang drives around the country in the Mystery Machine, looking for fun. Fred loves traps, Daphne is happy and cheerful, Velma is tired of mysteries, and Shaggy and Scooby just want to eat, but monsters keep showing up anyway. The show is goofy, with lots of jokes, and is drawn with bold shapes and simple lines. There are 2 seasons, from 2015 to 2018.",
+  "guesswho": "Just like The New Scooby-Doo Movies long ago, every mystery has a famous guest star playing themselves, like singers, scientists, athletes and comedians, and sometimes other cartoon heroes like Batman. The gang meets the guest, a monster shows up, and they work together to catch it. The mysteries have classic chases and unmaskings, with a bright, colorful look. There are 2 seasons, from 2019 to 2021."
 };
 
 var SHOWS = SHOW_ROWS.map(([id, name, channel, year, kind, desc, quiz]) => ({
