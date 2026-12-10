@@ -475,9 +475,11 @@ var makeQuiz = function (show, rnd) {
 };
 var quizPoints = show => show.quiz.length * 10;
 
+// American and British spellings count as the same, so "Pajamas" finds Bananas in Pyjamas.
+const sameSpelling = t => t.toLowerCase().replace(/pyjama/g, "pajama").replace(/colour/g, "color").replace(/favourite/g, "favorite");
 var searchShows = function (text) {
-  const words = text.toLowerCase().split(/\s+/).filter(Boolean);
-  return SHOWS.filter(s => words.every(w => (s.name + " " + s.desc + " " + s.about + " " + s.year).toLowerCase().includes(w)));
+  const words = sameSpelling(text).split(/\s+/).filter(Boolean);
+  return SHOWS.filter(s => words.every(w => sameSpelling(s.name + " " + s.desc + " " + s.about + " " + s.year).includes(w)));
 };
 
 if (typeof module !== "undefined" && module.exports) module.exports = { onChannel, CHANNELS, SHOWS, SHOW, watchLinks, makeQuiz, quizPoints, searchShows };

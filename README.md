@@ -17,6 +17,8 @@ For Linux (NixOS, GTK 3), Android and Windows.
 * **Quizzes** for 65 shows, with points, and your best score kept.
 * **Favorites**, **Find a show**, and **Settings** for speech and its speed, sound
   effects, theme music, their volumes, high contrast and large text.
+* **Find a show** accepts American and British spellings, so "Bananas in Pajamas" finds
+  Bananas in Pyjamas.
 * Everything is spoken, the menus work with screen readers, and there is an original
   theme tune and sound effects made by the app itself.
 
