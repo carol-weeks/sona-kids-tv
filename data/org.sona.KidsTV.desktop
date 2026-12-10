@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Sona Kids TV
+Comment=A guide to kids' TV shows from the 1990s, with quizzes and places to watch
+Exec=sona-kids-tv
+Icon=org.sona.KidsTV
+Categories=Education;Kids;
+Terminal=false

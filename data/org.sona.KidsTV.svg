@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="24" fill="#1b1440"/>
+  <line x1="52" y1="32" x2="38" y2="12" stroke="#ddd" stroke-width="4"/>
+  <line x1="70" y1="32" x2="86" y2="12" stroke="#ddd" stroke-width="4"/>
+  <rect x="14" y="32" width="100" height="72" rx="14" fill="#8a5a2b"/>
+  <rect x="22" y="40" width="68" height="56" rx="12" fill="#1f6f8b"/>
+  <circle cx="102" cy="52" r="6" fill="#ffcc33"/><circle cx="102" cy="72" r="6" fill="#ffcc33"/>
+  <polygon points="48,56 48,80 68,68" fill="#fff"/>
+  <text x="64" y="122" font-family="sans-serif" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">KIDS TV</text>
+</svg>

@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+html { font-size: 20px; }
+html.big { font-size: 26px; }
+body { margin: 0; font-family: sans-serif; background: #1b1440; color: #fff; }
+main { max-width: 860px; margin: 0 auto; padding: 12px; }
+h1 { font-size: 1.6rem; margin: 8px 0 12px; }
+h2 { font-size: 1.25rem; margin: 18px 0 6px; }
+p { line-height: 1.45; }
+button, select, input[type=search] { display: block; width: 100%; min-height: 56px; margin: 8px 0; font-size: 1rem; border-radius: 10px;
+  border: 3px solid #ffcc33; background: #2c2266; color: #fff; text-align: left; padding: 8px 14px; box-sizing: border-box; }
+button:focus, select:focus, input:focus { outline: 4px solid #fff; background: #ffcc33; color: #000; }
+label.opt { display: flex; align-items: center; gap: 12px; min-height: 52px; font-size: 1rem; }
+label.opt input { width: 30px; height: 30px; }
+label.field { display: block; margin: 8px 0; }
+input[type=range] { width: 100%; min-height: 44px; }
+.status { max-width: 860px; margin: 0 auto; padding: 0 12px 12px; min-height: 2.8em; }
+pre { white-space: pre-wrap; font-family: sans-serif; }
+/* An old-style TV set: the show's name is on its screen. */
+.tv { position: relative; margin: 30px auto 16px; width: min(420px, 90%); background: #8a5a2b; border-radius: 22px; padding: 18px 70px 18px 18px; box-sizing: border-box; }
+.tv::before, .tv::after { content: ""; position: absolute; top: -28px; width: 4px; height: 34px; background: #ccc; }
+.tv::before { left: 40%; transform: rotate(-30deg); }
+.tv::after { left: 55%; transform: rotate(30deg); }
+.tv .screen { background: #1f6f8b; border-radius: 30px / 22px; min-height: 120px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; font-size: 1.4rem; font-weight: bold; color: #fff; text-shadow: 2px 2px 0 #000; }
+.tv .knob { position: absolute; right: 22px; width: 26px; height: 26px; border-radius: 50%; background: #ffcc33; }
+.tv .k1 { top: 30px; } .tv .k2 { top: 75px; }
+body.contrast { background: #000; }
+body.contrast button, body.contrast select, body.contrast input[type=search] { background: #000; color: #ff0; border-color: #ff0; }
+body.contrast button:focus { background: #ff0; color: #000; }
+body.contrast .tv { background: #000; border: 4px solid #ff0; } body.contrast .tv .screen { background: #000; border: 3px solid #fff; }
